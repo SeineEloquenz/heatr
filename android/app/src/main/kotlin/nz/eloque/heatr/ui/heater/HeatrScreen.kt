@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -52,7 +53,7 @@ fun HeatrScreen(
 ) {
     var durationIndex by remember { mutableIntStateOf(0) }
     var generationIndex by remember { mutableIntStateOf(0) }
-    var skinIndex by remember { mutableIntStateOf(0) }
+    var skinSensitivity by remember { mutableStateOf(SkinSensitivity.SENSITIVE) }
 
     val startEnabled =
         when (state) {
@@ -176,9 +177,9 @@ fun HeatrScreen(
                     )
 
                     Switch(
-                        checked = skinIndex == 1,
+                        checked = skinSensitivity == SkinSensitivity.SENSITIVE,
                         onCheckedChange = {
-                            skinIndex = if (it) 1 else 0
+                            skinSensitivity = if (it) SkinSensitivity.SENSITIVE else SkinSensitivity.REGULAR
                         },
                     )
                 }
@@ -195,7 +196,7 @@ fun HeatrScreen(
                         onStart(
                             Duration.entries[durationIndex],
                             Generation.entries[generationIndex],
-                            SkinSensitivity.entries[skinIndex],
+                            skinSensitivity,
                         )
                     },
                 )
