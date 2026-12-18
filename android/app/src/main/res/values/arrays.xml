@@ -9,8 +9,4 @@
         <item>Child</item>
         <item>Adult</item>
     </string-array>
-    <string-array name="skin_sensitivities">
-        <item>Sensitive</item>
-        <item>Regular</item>
-    </string-array>
 </resources>
