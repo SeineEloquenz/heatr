@@ -1,0 +1,1 @@
+* Fix the sensitive skin toggle applying the regular setting and vice versa
