@@ -41,7 +41,14 @@ android {
     }
 
     namespace = "nz.eloque.heatr"
-    compileSdk = 37
+    compileSdk {
+        val (api, minor) =
+            libs.versions.compileSdk
+                .get()
+                .split(".")
+                .map(String::toInt)
+        version = release(api) { minorApiLevel = minor }
+    }
 
     defaultConfig {
         applicationId = "nz.eloque.heatr"
@@ -85,7 +92,7 @@ android {
             jniLibs.directories.addAll(listOf("src/main/jniLibs"))
         }
     }
-    buildToolsVersion = "37.0.0"
+    buildToolsVersion = libs.versions.buildTools.get()
 }
 
 androidComponents {
