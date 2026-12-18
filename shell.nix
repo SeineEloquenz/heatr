@@ -9,7 +9,7 @@ let
   ndkVersion = "29.0.14206865";
 
   buildToolsVersions = [ buildToolsVersion ];
-  platformVersions = [ "37" ];
+  platformVersions = [ "37.2" ];
   ndkVersions = [ ndkVersion ];
 
   pkgs = import nixpkgs {
